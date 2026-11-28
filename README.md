@@ -2,6 +2,11 @@
 
 A lightweight, single-page interactive web app for memorizing essential Calculus I logarithmic and exponential formulas using randomized flashcards and intermittent review.
 
+<img width="446" alt="image" src="https://github.com/user-attachments/assets/029383b7-8cbd-496f-88b5-d350507f1a98" />
+
+
+Live app hosted at: https://realityexpander.github.io/MAT-140-Log-Exp-Flashcard-App/
+
 ## Topics Covered
 
 - Exponential and logarithmic derivatives
