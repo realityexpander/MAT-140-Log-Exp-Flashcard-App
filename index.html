@@ -22,7 +22,7 @@
 <div class="foot"><p id="feedback" role="status">Missed or skipped cards return after three other attempts when possible. Mark them right to clear them from review.</p><button class="textbutton" id="reset">Reset progress</button></div>
 <details class="details"><summary id="reviewSummary">Review queue · 0 cards</summary><ul id="reviewList" class="reviewlist"></ul></details>
 <p class="source">Based on <em>Calculus 1 Cheat Sheet: Logarithms &amp; Exponentials</em>, sections 1–4. Optional Calculus II notes are kept separate by default. No internet connection required.</p>
-<footer class="app-footer"><div>V18.11.28.2026</div><div>©2026 Chris Athanas</div></footer>
+<footer class="app-footer"><div>V19.11.28.2026</div><div>©2026 Chris Athanas</div></footer>
 </main><script>
 'use strict';
 // Small MathML constructors: native typesetting, no remote scripts or dependencies.
@@ -37,7 +37,7 @@ add('d-log','general','Derivative of a logarithm with base a',derivative(loga(u)
 add('i-a','general','Integral of an exponential with base a',integral(au),addC(frac(au,lna)),'Integral: divide by ln a.','Divide by ln a. Base a > 0, a ≠ 1.');
 add('log-prod','logs','Expand a logarithm of a product',ln(par(row(A,B))),row(ln(A),plus,ln(B)),'Logs downgrade operations: product becomes sum.','Product inside → sum outside. Assume A, B > 0.');
 add('log-quot','logs','Expand a logarithm of a quotient',ln(par(frac(A,B))),row(ln(A),minus,ln(B)),'Logs downgrade operations: quotient becomes difference.','Quotient inside → difference outside. Assume A, B > 0.');
-add('log-power','logs','Expand a logarithm of a power',ln(par(sup(A,n))),row(n,ln(A)),'Bring the power down in front.','Bring the exponent down in front. Assume A > 0.');
+add('log-power','logs','Expand a logarithm of a power',ln(par(sup(A,n))),row(n,dot,ln(par(A))),'Bring the power down in front.','Bring the exponent down in front. Assume A > 0.');
 add('change','logs','Change of base to natural logarithms',loga(u),frac(ln(u),lna),'General log equals ln(argument) divided by ln(base).','Log of argument divided by log of base.');
 add('inv-e','identities','Simplify exponential of a natural logarithm',sup(e,ln(u)),u,'e and ln undo each other.','The functions cancel for u > 0.');
 add('inv-ln','identities','Simplify natural logarithm of an exponential',ln(par(eu)),u,'ln and e undo each other.','The functions cancel for every real u.');
