@@ -22,7 +22,7 @@
 <div class="foot"><p id="feedback" role="status">Missed or skipped cards return after three other attempts when possible. Mark them right to clear them from review.</p><button class="textbutton" id="reset">Reset progress</button></div>
 <details class="details"><summary id="reviewSummary">Review queue · 0 cards</summary><ul id="reviewList" class="reviewlist"></ul></details>
 <p class="source">Based on <em>Calculus 1 Cheat Sheet: Logarithms &amp; Exponentials</em>, sections 1–4. Optional Calculus II notes are kept separate by default. No internet connection required.</p>
-<footer class="app-footer"><div><a href="https://github.com/realityexpander/MAT-140-Log-Exp-Flashcard-App" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Link to GitHub Source</a></div><div>V22.11.28.2026</div><div>©2026 Chris Athanas</div></footer>
+<footer class="app-footer"><div><a href="https://github.com/realityexpander/MAT-140-Log-Exp-Flashcard-App" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Link to GitHub Source</a></div><div>V23.11.29.2026</div><div>©2026 Chris Athanas</div></footer>
 </main><script>
 'use strict';
 // Small MathML constructors: native typesetting, no remote scripts or dependencies.
@@ -61,8 +61,124 @@ const naturalExp=diagram('Exponential stays the same',nodeMath(ex),nodeMath(ex),
 const naturalLog=diagram('Log and reciprocal switch',nodeMath(lx),nodeMath(recip),'Derivative','Integral','Inside derivative over inside; the integral of a reciprocal needs absolute value bars and + C.');
 const generalExp=diagram('D ×, I ÷ — multiply down, divide back',nodeMath(ax),nodeMath(row(ax,dot,lna)),'D: × ln a','I: ÷ ln a','The arrow shows how the factor is introduced and undone. For a direct integral of aˣ, divide by ln a.');
 const graphicDeck={
- 'd-e':naturalExp,'i-e':naturalExp,'d-ln':naturalLog,'i-recip':naturalLog,'d-a':customDiagram('Derivative: keep a^u, then multiply by ln a and u′',`<svg class="graphic-svg" viewBox="0 0 820 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Graphic mnemonic for derivative of a to the u"><defs><marker id="arrowhead-red-da" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#ff5a1f"/></marker></defs><rect x="10" y="10" width="800" height="210" rx="14" fill="rgba(100,116,139,0.06)" stroke="currentColor" stroke-opacity="0.12"/><text x="35" y="110" font-size="82" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">d</text><line x1="28" y1="120" x2="98" y2="120" stroke="currentColor" stroke-width="4"/><text x="35" y="192" font-size="82" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">dx</text><text x="110" y="120" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">[</text><text x="275" y="120" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">]</text><text x="165" y="127" font-size="72" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="208" y="86" font-size="46" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="358" y="127" font-size="78" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">=</text><rect x="420" y="34" width="350" height="154" rx="12" fill="rgba(23,75,155,0.14)" stroke="currentColor" stroke-opacity="0.1"/><text x="468" y="128" font-size="72" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="511" y="87" font-size="46" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="550" y="128" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">·</text><text x="580" y="128" font-size="68" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">(</text><text x="604" y="128" font-size="64" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">ln</text><text x="676" y="128" font-size="64" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="700" y="128" font-size="68" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">)</text><text x="720" y="128" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">·</text><text x="740" y="128" font-size="68" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="778" y="88" font-size="40" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">′</text><path d="M205 60 C278 28, 376 28, 500 88" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red-da)"/><path d="M196 132 C320 192, 474 186, 596 148" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red-da)"/><path d="M205 56 C390 8, 612 8, 740 82" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red-da)"/></svg>`, 'Follow the arrows: keep a^u as the main factor, then multiply by ln a and by u′. Place the new factors so the letters stay visible.'),'i-a':customDiagram('Integral: divide by ln a',`<svg class="graphic-svg" viewBox="0 0 760 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Graphic mnemonic for integral of a to the u du"><defs><marker id="arrowhead-red-int" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3 L0,6 z" fill="#ff5a1f"/></marker></defs><rect x="10" y="10" width="740" height="210" rx="14" fill="rgba(100,116,139,0.06)" stroke="currentColor" stroke-opacity="0.12"/><text x="28" y="156" font-size="140" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">∫</text><text x="122" y="122" font-size="74" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="165" y="80" font-size="46" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="182" y="124" font-size="74" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">d</text><text x="222" y="124" font-size="74" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="290" y="124" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">=</text><rect x="382" y="38" width="302" height="146" rx="12" fill="rgba(23,75,155,0.14)" stroke="currentColor" stroke-opacity="0.1"/><text x="502" y="94" font-size="74" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="545" y="52" font-size="46" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><line x1="458" y1="113" x2="587" y2="113" stroke="currentColor" stroke-width="4"/><text x="478" y="170" font-size="70" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">ln</text><text x="556" y="170" font-size="70" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="604" y="124" font-size="92" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">+</text><text x="655" y="124" font-size="92" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">C</text><text x="112" y="77" font-size="86" font-family="Times New Roman, Cambria Math, serif" fill="#ff5a1f">⏞</text><path d="M194 68 C266 38, 354 36, 500 62" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowhead-red-int)"/><path d="M140 132 C240 184, 360 188, 470 170" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowhead-red-int)"/></svg>`, 'Follow the arrows: keep a^u as the main expression, then divide by ln a. Add + C at the end.'),
- 'd-log':customDiagram('Inside derivative over inside, then divide by ln a',`<svg class="graphic-svg" viewBox="0 0 760 230" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Graphic mnemonic for derivative of log base a of u"><defs><marker id="arrowhead-red" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 z" fill="#ff5a1f"/></marker></defs><rect x="10" y="10" width="740" height="210" rx="14" fill="rgba(100,116,139,0.06)" stroke="currentColor" stroke-opacity="0.12"/><text x="35" y="110" font-size="82" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">d</text><line x1="28" y1="120" x2="98" y2="120" stroke="currentColor" stroke-width="4"/><text x="35" y="192" font-size="82" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">dx</text><text x="110" y="120" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">[</text><text x="330" y="120" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">]</text><text x="145" y="127" font-size="72" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">log</text><text x="237" y="147" font-size="42" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><text x="285" y="127" font-size="72" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="390" y="127" font-size="78" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">=</text><rect x="458" y="34" width="258" height="154" rx="12" fill="rgba(23,75,155,0.14)" stroke="currentColor" stroke-opacity="0.1"/><text x="582" y="92" font-size="72" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="624" y="65" font-size="40" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">′</text><line x1="520" y1="118" x2="680" y2="118" stroke="currentColor" stroke-width="4"/><text x="518" y="172" font-size="64" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">u</text><text x="563" y="172" font-size="60" font-family="Times New Roman, Cambria Math, serif" fill="currentColor">·</text><text x="594" y="172" font-size="64" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">ln</text><text x="664" y="172" font-size="64" font-family="Times New Roman, Cambria Math, serif" font-style="italic" fill="currentColor">a</text><path d="M292 52 C382 10, 478 10, 608 48" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red)"/><path d="M292 154 C360 170, 430 165, 508 160" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red)"/><path d="M247 164 C360 192, 555 215, 657 181" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowhead-red)"/></svg>`, 'Follow the arrows: the argument u produces u′ on top, stays as u on the bottom, and the base a contributes the extra ln a factor in the denominator.'),
+ 'i-recip':naturalLog,
+ "i-a":customDiagram("Integral: divide by ln a",`<svg class="graphic-svg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg" aria-label="Integral of a to the u du preview">
+        <rect x="0" y="0" width="800" height="240" rx="16" fill="#182843"/>
+        <path d="M744 240 A56 56 0 0 1 800 184" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="36" y="171" font-size="140" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">∫</text>
+        <text x="140" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="183" y="81" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="197" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <text x="237" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="340" y="124" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <text x="520" y="78" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="563" y="35" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <line x1="470" y1="110" x2="625" y2="110" stroke="#e9eef8" stroke-width="4"/>
+        <text x="485" y="172" font-size="70" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">ln</text>
+        <text x="565" y="172" font-size="70" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="646" y="124" font-size="96" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">+</text>
+        <text x="705" y="124" font-size="96" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">C</text>
+        <ellipse cx="166" cy="108" rx="54" ry="42" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="552" cy="151" rx="92" ry="45" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The dashed outlines connect the base a with the denominator ln a. Add + C."),
+ "d-a":customDiagram("Derivative: multiply by ln a",`<svg class="graphic-svg" viewBox="0 0 980 260" xmlns="http://www.w3.org/2000/svg" aria-label="Derivative of a to the u preview">
+        <rect x="0" y="0" width="980" height="260" rx="16" fill="#182843"/>
+        <path d="M924 260 A56 56 0 0 1 980 204" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="24" y="102" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <line x1="18" y1="112" x2="106" y2="112" stroke="#e9eef8" stroke-width="4"/>
+        <text x="24" y="204" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">dx</text>
+        <text x="122" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">[</text>
+        <text x="282" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">]</text>
+        <text x="168" y="130" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="212" y="86" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="338" y="130" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <text x="456" y="130" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="500" y="86" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="554" y="130" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">·</text>
+        <text x="592" y="130" font-size="70" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">(</text>
+        <text x="622" y="130" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">ln</text>
+        <text x="700" y="130" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="736" y="130" font-size="70" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">)</text>
+        <text x="780" y="130" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">·</text>
+        <text x="816" y="130" font-size="70" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="850" y="101" font-size="34" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">′</text>
+        <ellipse cx="197" cy="112" rx="40" ry="36" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="678" cy="111" rx="102" ry="46" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The dashed outlines connect the base a with the extra factor ln a. Remember the inside derivative u′."),
+ "d-log":customDiagram("Inside derivative over inside, then divide by ln a",`<svg class="graphic-svg" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" aria-label="Derivative of log base a of u preview">
+        <rect x="0" y="0" width="860" height="250" rx="16" fill="#182843"/>
+        <path d="M804 250 A56 56 0 0 1 860 194" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="24" y="102" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <line x1="18" y1="112" x2="106" y2="112" stroke="#e9eef8" stroke-width="4"/>
+        <text x="24" y="204" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">dx</text>
+        <text x="122" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">[</text>
+        <text x="395" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">]</text>
+        <text x="170" y="128" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">log</text>
+        <text x="265" y="148" font-size="42" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <text x="326" y="128" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="446" y="128" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <text x="607" y="84" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="642" y="56" font-size="34" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">′</text>
+        <line x1="545" y1="114" x2="744" y2="114" stroke="#e9eef8" stroke-width="4"/>
+        <text x="525" y="180" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="574" y="180" font-size="60" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">·</text>
+        <text x="606" y="180" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">ln</text>
+        <text x="688" y="180" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">a</text>
+        <ellipse cx="288" cy="144" rx="34" ry="30" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="674" cy="160" rx="76" ry="50" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The dashed outlines connect the logarithm base a with the extra denominator factor ln a."),
+ "i-e":customDiagram("Base e: no extra denominator factor",`<svg class="graphic-svg" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" aria-label="Integral of e to the u du preview">
+        <rect x="0" y="0" width="720" height="240" rx="16" fill="#182843"/>
+        <path d="M664 240 A56 56 0 0 1 720 184" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="34" y="170" font-size="140" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">∫</text>
+        <text x="150" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">e</text>
+        <text x="192" y="81" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="207" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <text x="247" y="124" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="340" y="124" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <g id="hint4-numerator" transform="translate(-38.5 0)"><text x="462" y="84" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">e</text>
+        <text x="504" y="41" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text></g>
+        <text x="560" y="124" font-size="96" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">+</text>
+        <text x="620" y="124" font-size="96" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">C</text>
+        <line x1="411" y1="116" x2="501" y2="116" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+        <ellipse cx="456" cy="176" rx="42" ry="40" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The dashed line and empty circle are mnemonic placeholders for ln a when the base changes. For base e, ln e = 1, so the actual answer is eᵘ + C."),
+ "d-ln":customDiagram("Base e: inside derivative over inside",`<svg class="graphic-svg" viewBox="0 0 670 250" xmlns="http://www.w3.org/2000/svg" aria-label="Derivative of natural log preview">
+        <rect x="0" y="0" width="670" height="250" rx="16" fill="#182843"/>
+        <path d="M614 250 A56 56 0 0 1 670 194" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="22" y="102" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <line x1="16" y1="112" x2="102" y2="112" stroke="#e9eef8" stroke-width="4"/>
+        <text x="22" y="204" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">dx</text>
+        <text x="118" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">[</text>
+        <text x="328" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">]</text>
+        <text x="170" y="130" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">ln</text>
+        <text x="250" y="130" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="372" y="130" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <text x="538" y="84" font-size="72" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="572" y="56" font-size="34" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">′</text>
+        <line x1="503" y1="114" x2="604" y2="114" stroke="#e9eef8" stroke-width="4"/>
+        <text x="534" y="184" font-size="66" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <ellipse cx="620" cy="173" rx="36" ry="32" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The empty dashed circle marks where the extra denominator factor ln a belongs for a general-base logarithm. For the natural logarithm, ln e = 1."),
+ "d-e":customDiagram("Base e: exponential stays itself",`<svg class="graphic-svg" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" aria-label="Derivative of e to the u preview">
+        <rect x="0" y="0" width="760" height="240" rx="16" fill="#182843"/>
+        <path d="M704 240 A56 56 0 0 1 760 184" fill="none" stroke="#1f5bbd" stroke-width="4" opacity="0.9"/>
+        <text x="22" y="102" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">d</text>
+        <line x1="16" y1="112" x2="102" y2="112" stroke="#e9eef8" stroke-width="4"/>
+        <text x="22" y="204" font-size="82" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">dx</text>
+        <text x="118" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">[</text>
+        <text x="278" y="122" font-size="110" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">]</text>
+        <text x="168" y="130" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">e</text>
+        <text x="211" y="86" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="334" y="130" font-size="82" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">=</text>
+        <text x="420" y="130" font-size="74" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">e</text>
+        <text x="463" y="86" font-size="46" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="512" y="130" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">·</text>
+        <text x="550" y="130" font-size="70" font-style="italic" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">u</text>
+        <text x="585" y="101" font-size="34" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">′</text>
+        <text x="620" y="130" font-size="58" font-family="Times New Roman, Cambria Math, serif" fill="#e9eef8">·</text>
+        <ellipse cx="690" cy="110" rx="40" ry="40" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-dasharray="14 10"/>
+      </svg>`,"The empty dashed circle marks where the extra factor ln a belongs for a general-base exponential. For base e, ln e = 1, so no extra factor is needed."),
  'log-prod':diagram('Logs downgrade operations',nodeWords('Multiply ×'),nodeWords('Add +'),'Take log','','Product inside → sum outside.'),
  'log-quot':diagram('Logs downgrade operations',nodeWords('Divide ÷'),nodeWords('Subtract −'),'Take log','','Quotient inside → difference outside.'),
  'log-power':diagram('Logs downgrade operations',nodeWords('Power'),nodeWords('Multiply ×'),'Take log','','Move the exponent down in front.'),
